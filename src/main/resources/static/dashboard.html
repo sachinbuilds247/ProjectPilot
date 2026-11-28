@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ProjectPilot · Workspace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard.html">
+      <span class="brand-mark small">PP</span>
+      <span><span id="brandTitle">ProjectPilot</span><small class="brand-sub" id="brandTeam">The Semicolons</small></span>
+    </a>
+
+    <p class="side-label">MENU</p>
+    <nav id="sideNav" class="side-nav"></nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-dot" id="avatar">U</div>
+      <div class="profile-text">
+        <strong id="sideName">User</strong>
+        <small id="sideRole">Member</small>
+      </div>
+      <button class="logout" onclick="logout()" title="Sign out">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div id="maintenanceBanner" class="notice-banner hidden"></div>
+    <div id="toastBanner" class="toast hidden"></div>
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="dashboardEyebrow">DASHBOARD</p>
+        <h1 id="greeting">Welcome</h1>
+      </div>
+      <div class="top-actions">
+        <span class="role-badge" id="roleBadge">Member</span>
+        <button class="secondary-btn" onclick="loadAll()">↻ Refresh</button>
+        <button class="primary hidden" id="newUserBtn" onclick="openUserModal()">＋ Add User</button>
+        <button class="primary hidden" id="newProjectBtn" onclick="openProjectModal()">＋ New Project</button>
+        <button class="primary hidden" id="newTaskBtn" onclick="openTaskModal()">＋ Assign Task</button>
+      </div>
+    </header>
+
+    <!-- View: Overview -->
+    <section id="overviewSection" class="tab-view">
+      <div class="welcome-strip">
+        <div>
+          <p class="eyebrow" id="welcomeTag">THE SEMICOLONS · PROJECTPILOT</p>
+          <h2 id="welcomeTitle">Welcome to your workspace.</h2>
+          <p id="welcomeSubtitle">Pick a section from the menu on the left or use the quick buttons below.</p>
+          <div class="quick-links" id="quickLinks"></div>
+        </div>
+        <div class="welcome-art">↗</div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SUMMARY</p>
+          <h2>Key numbers at a glance</h2>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECENT UPDATES</p>
+          <h2>Latest activity</h2>
+        </div>
+      </div>
+      <div id="overviewActivity" class="activity-list"></div>
+    </section>
+
+    <!-- View: Performance Metrics (Admin) -->
+    <section id="metricsSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ADMIN ANALYTICS</p>
+          <h2>Performance Metrics</h2>
+          <p class="section-sub">Visual breakdown of users, project statuses, and task progress across the system.</p>
+        </div>
+      </div>
+      <div class="charts-grid" id="metricsCharts"></div>
+    </section>
+
+    <!-- View: User Management (Admin) -->
+    <section id="usersSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2>User Management</h2>
+          <p class="section-sub">Create accounts, change user roles, or remove users.</p>
+        </div>
+        <button class="primary" onclick="openUserModal()">＋ Add User</button>
+      </div>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th class="right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View: Projects -->
+    <section id="projectsSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TIMELINE &amp; STATUS</p>
+          <h2 id="projectsHeading">Projects</h2>
+          <p class="section-sub" id="projectsSub">View project goals, start/due dates, and completion progress.</p>
+        </div>
+        <button class="primary hidden" id="sectionNewProjectBtn" onclick="openProjectModal()">＋ New Project</button>
+      </div>
+      <div id="projectList" class="project-grid"></div>
+    </section>
+
+    <!-- View: Progress Reports (Admin / Manager) -->
+    <section id="reportsSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MONITORING</p>
+          <h2>Progress Reports</h2>
+          <p class="section-sub">Track how close each project is to completion and how tasks are distributed.</p>
+        </div>
+      </div>
+      <div id="progressReportsGrid" class="reports-layout"></div>
+    </section>
+
+    <!-- View: Tasks -->
+    <section id="tasksSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAILY WORK</p>
+          <h2 id="tasksHeading">Tasks</h2>
+          <p class="section-sub" id="tasksSub">Use the Status dropdown on any task to update its progress.</p>
+        </div>
+        <button class="primary hidden" id="sectionNewTaskBtn" onclick="openTaskModal()">＋ Assign Task</button>
+      </div>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Project</th>
+              <th>Assigned To</th>
+              <th>Priority</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th class="right" id="taskActionsHeader">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View: Team Member Overview (Manager / Admin) -->
+    <section id="teamSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORKLOAD</p>
+          <h2>Team Member Overview</h2>
+          <p class="section-sub">See how many tasks each team member has and their completion rate.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name &amp; Role</th>
+              <th>Email</th>
+              <th>Assigned</th>
+              <th>Completed</th>
+              <th>In Progress</th>
+              <th>Completion Rate</th>
+            </tr>
+          </thead>
+          <tbody id="teamTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View: Activity Feed -->
+    <section id="activitySection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NOTIFICATIONS</p>
+          <h2>Activity Feed</h2>
+          <p class="section-sub">Recent updates on projects, task assignments, and status changes.</p>
+        </div>
+      </div>
+      <div id="activityFeed" class="activity-list"></div>
+    </section>
+
+    <!-- View: Profile Management -->
+    <section id="profileSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MY ACCOUNT</p>
+          <h2>Profile Management</h2>
+          <p class="section-sub">Update your display name, email address, or password.</p>
+        </div>
+      </div>
+      <form class="panel-form" onsubmit="updateProfile(event)">
+        <div class="form-row">
+          <label>Full name
+            <input id="profileName" required>
+          </label>
+          <label>Email address
+            <input id="profileEmail" type="email" required>
+          </label>
+        </div>
+        <label>New password (leave blank to keep current password)
+          <input id="profilePassword" type="password" minlength="6" placeholder="At least 6 characters">
+        </label>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save Changes</button>
+          <span id="profileMessage" class="inline-msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- View: System Settings (Admin) -->
+    <section id="settingsSection" class="tab-view hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONFIGURATION</p>
+          <h2>System Settings</h2>
+          <p class="section-sub">Control workspace branding, sign-up access, default task priority, and announcements.</p>
+        </div>
+      </div>
+      <form class="panel-form" onsubmit="saveSettings(event)">
+        <div class="form-row">
+          <label>Application name
+            <input id="settingSiteName" required>
+          </label>
+          <label>Team name
+            <input id="settingTeamName" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Public registration
+            <select id="settingAllowRegistration">
+              <option value="true">Allowed (New users can create Team Member accounts)</option>
+              <option value="false">Disabled (Only Admin can create accounts)</option>
+            </select>
+          </label>
+          <label>Default task priority
+            <select id="settingDefaultPriority">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+          </label>
+        </div>
+        <label>Announcement banner (shown at top of screen, leave empty to hide)
+          <input id="settingNotice" placeholder="e.g. Sprint review starts at 10:30 AM">
+        </label>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save Settings</button>
+          <span id="settingsMessage" class="inline-msg"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Project Create / Edit Modal -->
+  <div class="modal-backdrop hidden" id="projectModal">
+    <form class="modal" onsubmit="saveProject(event)">
+      <button type="button" class="modal-close" onclick="closeProjectModal()">×</button>
+      <p class="eyebrow">PROJECT</p>
+      <h2 id="projectModalTitle">Create a project</h2>
+      <input type="hidden" id="editProjectId">
+      <label>Project title
+        <input id="projectName" required placeholder="e.g. Website Redesign">
+      </label>
+      <label>Description
+        <textarea id="projectDescription" rows="3" placeholder="Short summary of what this project delivers"></textarea>
+      </label>
+      <div class="form-row">
+        <label>Start date
+          <input type="date" id="startDate">
+        </label>
+        <label>Due date
+          <input type="date" id="endDate">
+        </label>
+      </div>
+      <label>Status
+        <select id="projectStatus">
+          <option value="PLANNED">Planned</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="COMPLETED">Completed</option>
+        </select>
+      </label>
+      <button class="primary full" type="submit" id="projectSubmitBtn">Create Project</button>
+      <p id="projectMessage" class="message"></p>
+    </form>
+  </div>
+
+  <!-- Task Create / Edit Modal -->
+  <div class="modal-backdrop hidden" id="taskModal">
+    <form class="modal" onsubmit="saveTask(event)">
+      <button type="button" class="modal-close" onclick="closeTaskModal()">×</button>
+      <p class="eyebrow">TASK</p>
+      <h2 id="taskModalTitle">Assign a task</h2>
+      <input type="hidden" id="editTaskId">
+      <label>Task title
+        <input id="taskTitle" required placeholder="e.g. Build login page">
+      </label>
+      <label>Description
+        <textarea id="taskDescription" rows="2" placeholder="Clear instructions for the assignee"></textarea>
+      </label>
+      <label>Project
+        <select id="taskProjectId" required></select>
+      </label>
+      <label>Assign to
+        <select id="assignedTo" required></select>
+      </label>
+      <div class="form-row">
+        <label>Priority
+          <select id="priority">
+            <option value="LOW">Low</option>
+            <option value="MEDIUM" selected>Medium</option>
+            <option value="HIGH">High</option>
+          </select>
+        </label>
+        <label>Deadline
+          <input id="deadline" type="date">
+        </label>
+      </div>
+      <label id="taskStatusField" class="hidden">Status
+        <select id="taskStatusSelect">
+          <option value="TODO">To Do</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="COMPLETED">Completed</option>
+        </select>
+      </label>
+      <button class="primary full" type="submit" id="taskSubmitBtn">Assign Task</button>
+      <p id="taskMessage" class="message"></p>
+    </form>
+  </div>
+
+  <!-- Admin User Create / Edit Modal -->
+  <div class="modal-backdrop hidden" id="userModal">
+    <form class="modal" onsubmit="saveUser(event)">
+      <button type="button" class="modal-close" onclick="closeUserModal()">×</button>
+      <p class="eyebrow">USER ACCOUNT</p>
+      <h2 id="userModalTitle">Add user</h2>
+      <input type="hidden" id="editUserId">
+      <label>Full name
+        <input id="userName" required placeholder="Full name">
+      </label>
+      <label>Email address
+        <input id="userEmail" type="email" required placeholder="user@projectpilot.com">
+      </label>
+      <label>Role
+        <select id="userRole" required>
+          <option value="TEAM_MEMBER">Team Member</option>
+          <option value="PROJECT_MANAGER">Project Manager</option>
+          <option value="ADMIN">Admin</option>
+        </select>
+      </label>
+      <label>Password <small id="userPasswordHint" class="hint">(at least 6 characters)</small>
+        <input id="userPassword" type="password" placeholder="Enter password">
+      </label>
+      <button class="primary full" type="submit" id="userSubmitBtn">Save User</button>
+      <p id="userMessage" class="message"></p>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

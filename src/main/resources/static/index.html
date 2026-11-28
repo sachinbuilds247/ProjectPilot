@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ProjectPilot · Sign in</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="brand-panel">
+      <div class="brand-top">
+        <div class="brand-mark">PP</div>
+        <span class="team-pill" id="teamBadge">The Semicolons</span>
+      </div>
+      <p class="eyebrow">ONLINE PROJECT MANAGEMENT</p>
+      <h1 id="authAppTitle">Project<em>Pilot</em></h1>
+      <p class="muted">Simple project tracking for teams. Manage projects, assign tasks, and watch progress in one place.</p>
+      <div class="role-guide">
+        <div><strong>Admin</strong><span>Manage users, projects &amp; settings</span></div>
+        <div><strong>Project Manager</strong><span>Create projects, assign tasks &amp; track progress</span></div>
+        <div><strong>Team Member</strong><span>Update task status, view deadlines &amp; profile</span></div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div id="authNotice" class="notice-banner hidden"></div>
+      <div class="tabs">
+        <button class="tab active" id="loginTab" onclick="showAuth('login')">Sign in</button>
+        <button class="tab" id="registerTab" onclick="showAuth('register')">Create account</button>
+      </div>
+
+      <form id="loginForm" onsubmit="login(event)">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <label>Email address
+          <input id="loginEmail" type="email" required placeholder="you@projectpilot.com">
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" required placeholder="Enter your password">
+        </label>
+        <button class="primary full" type="submit">Sign in <span>→</span></button>
+        <p id="loginMessage" class="message"></p>
+
+        <div class="demo-box">
+          <p class="demo-title">Try a Demo Account (1-Click Sign-In Fill)</p>
+          <div class="demo-buttons">
+            <button type="button" class="small-btn" onclick="fillDemo('admin@projectpilot.com','admin123')">Admin</button>
+            <button type="button" class="small-btn" onclick="fillDemo('manager@projectpilot.com','manager123')">Project Manager</button>
+            <button type="button" class="small-btn" onclick="fillDemo('member@projectpilot.com','member123')">Team Member</button>
+          </div>
+          <p class="hint">Pick any role above to fill the email and password, then click <strong>Sign in</strong>.</p>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="register(event)">
+        <p class="eyebrow">NEW HERE?</p>
+        <h2>Create a Team Member account</h2>
+        <label>Full name
+          <input id="registerName" required placeholder="e.g. Rohan Verma">
+        </label>
+        <label>Email address
+          <input id="registerEmail" type="email" required placeholder="you@example.com">
+        </label>
+        <label>Password
+          <input id="registerPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+        </label>
+        <button class="primary full" type="submit">Create account <span>→</span></button>
+        <p class="hint">New sign-ups start as Team Members. An Admin can upgrade roles anytime.</p>
+        <p id="registerMessage" class="message"></p>
+      </form>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
